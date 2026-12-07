@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Texas Hamburger Palace in Houston, Texas. View our burgers, sandwiches, salads, sides, and contact information.">
+    <title>Texas Hamburger Palace</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="questions.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div>
+            <p class="eyebrow">Houston, Texas</p>
+            <h1>Texas Hamburger Palace</h1>
+            <p class="tagline">Good burgers, sandwiches, salads, and more.</p>
+            <a class="button" href="#menu">View the menu</a>
+            <a class="button" href="#visit">Plan your visit</a>
+        </div>
+        <img src="images/storefront.jpg" alt="Texas Hamburger Palace storefront with a blue awning">
+    </header>
+
+    <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#visit">Visit us</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#questions">Questions</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="about" class="intro">
+            <h2>Welcome to Texas Hamburger Palace</h2>
+            <p>We are a Houston restaurant serving burgers, sandwiches, salads, side orders, and drinks.</p>
+            <p>Takeout orders and catering are available. Call us if you have a question about an order or event.</p>
+            <div class="photos">
+                <img src="images/dining-room.jpg" alt="Dining room with wooden tables and vintage signs" loading="lazy">
+                <img src="images/order-counter.jpg" alt="Order counter decorated with vintage signs" loading="lazy">
+            </div>
+        </section>
+
+        <section id="menu" class="menu-section">
+            <h2>Popular menu items</h2>
+            <div class="menu-grid">
+                <article class="menu-card"><h3>Hamburger</h3><p>$8.25</p></article>
+                <article class="menu-card"><h3>Cheeseburger</h3><p>$8.50</p></article>
+                <article class="menu-card"><h3>Bacon Cheeseburger</h3><p>$9.85</p><p>Bacon and cheese</p></article>
+                <article class="menu-card"><h3>California Burger</h3><p>$10.95</p><p>Guacamole, bacon, and cheese</p></article>
+                <article class="menu-card"><h3>Grilled Chicken Sandwich</h3><p>$10.65</p><p>Includes sauteed mushrooms</p></article>
+                <article class="menu-card"><h3>Blackened Fish</h3><p>$12.75</p><p>Includes onion rings</p></article>
+                <article class="menu-card"><h3>Grilled Cheese</h3><p>$4.25</p></article>
+                <article class="menu-card"><h3>Grilled Chicken Salad</h3><p>$10.95</p></article>
+            </div>
+            <p class="menu-note">Call to confirm current prices and availability.</p>
+            <p><a href="images/TexasHamburgerPalaceMenu.png">View the original menu image</a></p>
+        </section>
+
+        <section id="visit" class="visit-section">
+            <div>
+                <h2>Visit us</h2>
+                <p><strong>Address:</strong> 5757 Ranchester Dr., Suite 1700, Houston, TX 77036</p>
+                <p><strong>Landmark:</strong> Corner of Harwin and Ranchester</p>
+                <p><strong>Monday–Friday:</strong> 10:30 a.m.–5 p.m.<br>
+                   <strong>Saturday:</strong> 11 a.m.–4 p.m.<br>
+                   <strong>Sunday:</strong> Closed</p>
+                <a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Texas+Hamburger+Palace+5757+Ranchester+Houston">Get directions</a>
+            </div>
+        </section>
+
+        <section id="contact" class="contact-section">
+            <h2>Contact us</h2>
+            <p><strong>Phone:</strong> <a href="tel:17139815151">(713) 981-5151</a></p>
+            <p><strong>Facebook:</strong> <a href="https://www.facebook.com/people/Texas-Hamburger-Palace/100054674190103/" target="_blank" rel="noopener">Texas Hamburger Palace</a></p>
+            <p>Call for takeout orders or catering questions.</p>
+        </section>
+        <section id="questions" class="question-box">
+            <h2>Ask about the restaurant</h2>
+            <form id="question-form" hidden>
+                <label for="question">Your question</label>
+                <p id="question-example">Try “How much is the California Burger?” or “Are you open Saturday?”</p>
+                <input id="question" type="text" required maxlength="200" aria-describedby="question-example">
+                <button class="button" type="submit">Get an answer</button>
+            </form>
+            <p id="answer" role="status"></p>
+            <p>For current prices, allergy questions, or orders, call <a href="tel:+17139815151">(713) 981-5151</a>.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Texas Hamburger Palace</p>
+    </footer>
+</body>
+</html>
