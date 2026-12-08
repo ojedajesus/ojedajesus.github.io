@@ -57,7 +57,8 @@ form.addEventListener("submit", async function (event) {
     event.preventDefault();
     const message = question.value.trim();
     const localPreview = location.hostname === "127.0.0.1" && location.port === "8787";
-    if (!localPreview || /allerg|gluten|cross.contact/i.test(message)) {
+    const publicSite = location.origin === "https://ojedajesus.github.io";
+    if ((!localPreview && !publicSite) || /allerg|gluten|cross.contact/i.test(message)) {
         answer.textContent = getAnswer(message, menuItems);
         return;
     }
@@ -66,9 +67,12 @@ form.addEventListener("submit", async function (event) {
     button.disabled = true;
     answer.textContent = "Looking up your answer…";
     try {
-        const response = await fetch("/api/ask", { method: "POST", body: message });
+        const endpoint = localPreview ? "/api/ask" : "https://hamburger-palace-group2.ojeda04jesus.workers.dev/api/ask";
+        const response = await fetch(endpoint, { method: "POST", body: message, signal: AbortSignal.timeout(20000) });
         if (!response.ok) throw new Error("AI unavailable");
-        answer.textContent = await response.text();
+        const reply = (await response.text()).trim();
+        if (!/[.!?)]$/.test(reply)) throw new Error("Incomplete answer");
+        answer.textContent = reply;
     } catch {
         answer.textContent = getAnswer(message, menuItems);
     } finally {
